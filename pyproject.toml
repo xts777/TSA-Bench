@@ -1,0 +1,34 @@
+[project]
+name = "tsa-bench"
+version = "0.1.0"
+description = "Benchmark for adversarial robustness of time-series forecasting models"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "einops>=0.7",
+    "huggingface-hub>=0.34,<1",
+    "matplotlib>=3.7,<4",
+    "momentfm==0.1.4",
+    "numpy>=1.25,<3",
+    "pandas>=2.0,<3",
+    "reformer-pytorch>=1.4.4",
+    "torch==2.14.1",
+    "tqdm>=4.66",
+    "transformers==4.33.3",
+    "wandb==0.23.0",
+]
+
+[tool.uv]
+package = false
+# MOMENT 0.1.4 pins NumPy 1.25.2 while official TimesFM requires >=1.26.4.
+# Both libraries use compatible NumPy APIs here, so keep one uv environment by
+# overriding the legacy MOMENT metadata constraint to TimesFM's supported range.
+override-dependencies = [
+    "numpy>=1.26.4,<2",
+    "huggingface-hub>=0.34,<1",
+]
+
+[project.optional-dependencies]
+timesfm = [
+    "timesfm[torch]==2.0.2",
+]

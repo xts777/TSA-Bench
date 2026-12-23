@@ -1,0 +1,17 @@
+weights/
+wandb/
+*.ipynb
+
+# Python bytecode
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+data/
+scratch/
+.ipynb_checkpoints/
+results/
+.venv/
+.env
+.env.*
